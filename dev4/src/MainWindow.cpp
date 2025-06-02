@@ -1,4 +1,4 @@
-#define SDL_ENABLE_OLD_NAMES  // Doit être défini avant l'include SDL
+#define SDL_ENABLE_OLD_NAMES // Must be defined before including SDL
 #include <SDL3/SDL.h>
 
 #include "MainWindow.h"
@@ -12,12 +12,12 @@
 constexpr float FRAMERATE = 60.0f;
 constexpr std::chrono::duration<double, std::milli> FRAME_DURATION(1000.0f / FRAMERATE);
 
-// === Initialisation SDL + ImGui ===
+// Initializes SDL window, renderer and ImGui
 void MainWindow::init() {
     SDL_Init(SDL_INIT_VIDEO);
     window = SDL_CreateWindow("Synthétiseur", 800, 600, SDL_WINDOW_RESIZABLE);
     renderer = SDL_CreateRenderer(window, nullptr);
-    SDL_SetRenderVSync(renderer, 1);  // V-Sync pour éviter le tearing
+    SDL_SetRenderVSync(renderer, 1); // Enable V-Sync
 
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -26,12 +26,12 @@ void MainWindow::init() {
     ImGui_ImplSDLRenderer3_Init(renderer);
 }
 
-// === Boucle principale ===
+// Main application loop
 void MainWindow::run() {
     bool running = true;
     SDL_Event event;
 
-    // Paramètres audio initiaux
+    // Initial audio parameters
     bool osc1 = true, osc2 = false;
     int wave1 = 0;
     float offset1 = 0.f, offset2 = 0.f;
@@ -44,7 +44,7 @@ void MainWindow::run() {
     std::chrono::steady_clock::time_point noteStart;
 
     while (running) {
-        // === Gestion des événements SDL ===
+        // Handle SDL events (keyboard + ImGui)
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP) {
                 bool isDown = event.type == SDL_EVENT_KEY_DOWN;
@@ -85,7 +85,7 @@ void MainWindow::run() {
                 running = false;
         }
 
-        // === Mise à jour des paramètres audio ===
+        // Update audio parameters from GUI
         AudioGenerator::getInstance().setOsc1(osc1, (WaveType)wave1, offset1);
         AudioGenerator::getInstance().setOsc2(osc2, offset2);
         AudioGenerator::getInstance().setEnvelope(attack, release);
@@ -94,7 +94,7 @@ void MainWindow::run() {
         AudioGenerator::getInstance().setDelayTime(delayTime);
         AudioGenerator::getInstance().setDelayMix(delayMix);
 
-        // Arrêt automatique de la note après 0.3 secondes
+        // Auto-release note after 0.3 seconds
         if (noteActive) {
             auto now = std::chrono::steady_clock::now();
             float elapsed = std::chrono::duration<float>(now - noteStart).count();
@@ -104,7 +104,7 @@ void MainWindow::run() {
             }
         }
 
-        // === Interface graphique ImGui ===
+        // Start ImGui frame
         ImGui_ImplSDL3_NewFrame();
         ImGui_ImplSDLRenderer3_NewFrame();
         ImGui::NewFrame();
@@ -112,30 +112,30 @@ void MainWindow::run() {
         ImGui::SetNextWindowSize(ImVec2(700, 520), ImGuiCond_Always);
         ImGui::Begin("Synthétiseur", nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
 
-        // Oscillateur 1
+        // OSC1 controls
         ImGui::Checkbox("OSC 1", &osc1);
         ImGui::Text("OSC1 Waveform");
         ImGui::Combo("##wave1", &wave1, waves, IM_ARRAYSIZE(waves));
         ImGui::Text("OSC1 Frequency Offset");
         ImGui::SliderFloat("##offset1", &offset1, -5.0f, 5.0f, "%.2f");
 
-        // Oscillateur 2
+        // OSC2 controls
         ImGui::Checkbox("OSC 2", &osc2);
         ImGui::Separator();
 
-        // Enveloppe AR
+        // Envelope controls
         ImGui::Text("Attack");
         ImGui::SliderFloat("##attack", &attack, 0, 1, "%.2f");
         ImGui::Text("Release");
         ImGui::SliderFloat("##release", &release, 0, 2, "%.2f");
 
-        // Filtre passe-bas
+        // Filter controls
         ImGui::Text("Filter Cutoff");
         ImGui::SliderFloat("##cutoff", &cutoff, 20, 20000, "%.0f");
         ImGui::Text("Filter Resonance");
         ImGui::SliderFloat("##resonance", &resonance, 0, 1, "%.2f");
 
-        // Delay
+        // Delay controls
         ImGui::Text("Delay Time");
         ImGui::SliderFloat("##delayTime", &delayTime, 0.0f, 2.0f, "%.2f");
         ImGui::Text("Delay Mix");
@@ -143,7 +143,7 @@ void MainWindow::run() {
 
         ImGui::Separator();
 
-        // Clavier virtuel
+        // Virtual keyboard (buttons)
         ImGui::Text("Clavier virtuel");
         for (int i = 0; i < 13; ++i) {
             ImGui::PushID(i);
@@ -159,14 +159,14 @@ void MainWindow::run() {
 
         ImGui::End();
 
-        // === Rendu SDL ===
+        // Render frame with SDL
         ImGui::Render();
-        SDL_SetRenderDrawColor(renderer, 220, 220, 255, 255); // Couleur fond
+        SDL_SetRenderDrawColor(renderer, 220, 220, 255, 255); // Background color
         SDL_RenderClear(renderer);
         ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), renderer);
         SDL_RenderPresent(renderer);
 
-        // Limite le framerate
+        // Limit frame rate
         std::this_thread::sleep_for(FRAME_DURATION);
     }
 }

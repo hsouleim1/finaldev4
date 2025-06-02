@@ -4,58 +4,57 @@
 #include <iostream>
 #include "Constants.h"
 
+// PortAudio callback: generates and writes audio samples to the output buffer
 static int audioCallback(const void*, void* outputBuffer,
                          unsigned long framesPerBuffer,
                          const PaStreamCallbackTimeInfo*, PaStreamCallbackFlags,
                          void*) {
     float* out = static_cast<float*>(outputBuffer);
     static float time = 0.0f;
-    const float dt = 1.0f / SAMPLE_RATE;  // tu peux remplacer par une constante si tu veux
+    const float dt = 1.0f / SAMPLE_RATE;
 
     for (unsigned long i = 0; i < framesPerBuffer; ++i) {
         float sample = AudioGenerator::getInstance().generateSample();
         time += dt;
-        out[2 * i] = sample; // Canal gauche
-        out[2 * i + 1] = sample; // Canal droit
+        out[2 * i]     = sample; // Left channel
+        out[2 * i + 1] = sample; // Right channel
     }
 
     return paContinue;
 }
 
 int main() {
-
-    // === Initialisation de PortAudio ===
-
+    // Initialize PortAudio
     PaError err = Pa_Initialize();
     if (err != paNoError) {
-        std::cerr << "Erreur PortAudio : " << Pa_GetErrorText(err) << std::endl;
+        std::cerr << "PortAudio error: " << Pa_GetErrorText(err) << std::endl;
         return 1;
     }
 
-    PaStream* stream; // Lancer le flux audio
+    PaStream* stream;
 
-    // === Lancement de la fenêtre principale ===
+    // Open default audio output stream (stereo, 44100 Hz, float samples)
     err = Pa_OpenDefaultStream(&stream,
-                               0, 2,            // 0 entrées, 2 sorties (stéréo)
+                               0, 2,
                                paFloat32,
-                               44100,
+                               SAMPLE_RATE,
                                256,
                                audioCallback,
                                nullptr);
 
     if (err != paNoError) {
-        std::cerr << "Erreur ouverture stream : " << Pa_GetErrorText(err) << std::endl;
+        std::cerr << "Stream opening error: " << Pa_GetErrorText(err) << std::endl;
         return 1;
     }
 
-    Pa_StartStream(stream); // Lancer le flux audio
+    Pa_StartStream(stream);
 
-    // === Lancement de la fenêtre principale ===
+    // Launch main application window
     MainWindow mainWindow;
     mainWindow.init();
     mainWindow.run();
 
-    // === Nettoyage ===
+    // Clean up PortAudio resources
     Pa_StopStream(stream);
     Pa_CloseStream(stream);
     Pa_Terminate();

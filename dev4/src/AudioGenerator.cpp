@@ -3,15 +3,13 @@
 #include <algorithm>
 #include <Constants.h>
 
-
-
-// Singleton
+// Singleton pattern
 AudioGenerator& AudioGenerator::getInstance() {
     static AudioGenerator instance;
     return instance;
 }
 
-// Callback PortAudio : remplit le buffer de sortie
+// PortAudio callback: fills the output buffer
 int AudioGenerator::paCallback(const void*, void* output, unsigned long frameCount,
                                const PaStreamCallbackTimeInfo*, PaStreamCallbackFlags, void* userData) {
     auto* out = static_cast<float*>(output);
@@ -19,14 +17,14 @@ int AudioGenerator::paCallback(const void*, void* output, unsigned long frameCou
 
     for (unsigned long i = 0; i < frameCount; ++i) {
         float sample = gen->generateSample();
-        out[2 * i]     = sample; // Canal gauche
-        out[2 * i + 1] = sample; // Canal droit (mono en stéréo)
+        out[2 * i]     = sample; // Left channel
+        out[2 * i + 1] = sample; // Right channel (mono to stereo)
     }
 
     return paContinue;
 }
 
-// Génération d'un échantillon audio
+// Generate one audio sample
 float AudioGenerator::generateSample() {
     std::lock_guard<std::mutex> lock(paramMutex);
 
@@ -34,7 +32,7 @@ float AudioGenerator::generateSample() {
 
     float freq = NOTE_FREQUENCIES[noteIndex];
 
-    // Configuration des oscillateurs
+    // Configure oscillators
     osc1.setFrequency(freq + offset1);
     osc2.setFrequency(freq + offset2);
 
@@ -42,20 +40,20 @@ float AudioGenerator::generateSample() {
     if (osc1Active) sample += osc1.generate();
     if (osc2Active) sample += osc2.generate();
 
-    // Filtrage
+    // Apply filter
     sample = filter.process(sample);
 
-    // Enveloppe AR
+    // Apply envelope (attack/release)
     sample *= envelope.getAmplitude(keyPressed);
 
-    // Delay
+    // Apply delay
     delay.setParameters(delayTime, delayMix);
     sample = delay.process(sample);
 
-    return sample * 0.3f; // Atténuation globale
+    return sample * 0.3f; // Global attenuation
 }
 
-// ==== Configuration des modules audio ====
+// ==== Audio module configuration ====
 
 void AudioGenerator::setOsc1(bool active, WaveType type, float offset) {
     std::lock_guard<std::mutex> lock(paramMutex);
@@ -67,7 +65,7 @@ void AudioGenerator::setOsc1(bool active, WaveType type, float offset) {
 void AudioGenerator::setOsc2(bool active, float offset) {
     std::lock_guard<std::mutex> lock(paramMutex);
     osc2Active = active;
-    osc2.setType(WaveType::SAW); // Oscillateur 2 toujours en saw
+    osc2.setType(WaveType::SAW); // Oscillator 2 always uses sawtooth
     offset2 = offset;
 }
 
@@ -92,7 +90,7 @@ bool AudioGenerator::isKeyPressed() {
     return keyPressed;
 }
 
-// ==== Initialisation PortAudio ====
+// ==== PortAudio initialization ====
 
 bool AudioGenerator::init() {
     Pa_Initialize();
@@ -108,7 +106,7 @@ AudioGenerator::~AudioGenerator() {
     Pa_Terminate();
 }
 
-// ==== Paramètres du filtre ====
+// ==== Filter settings ====
 
 void AudioGenerator::setCutoff(float c) {
     std::lock_guard<std::mutex> lock(paramMutex);
@@ -122,19 +120,19 @@ void AudioGenerator::setResonance(float r) {
     filter.setResonance(resonance);
 }
 
-// ==== Paramètres du delay ====
+// ==== Delay settings ====
 
 void AudioGenerator::setDelayTime(float seconds) {
     std::lock_guard<std::mutex> lock(paramMutex);
     delayTime = std::clamp(seconds, MIN_DELAY_TIME, MAX_DELAY_TIME);
-
 }
 
 void AudioGenerator::setDelayMix(float mix) {
     std::lock_guard<std::mutex> lock(paramMutex);
-    delayMix = std::clamp(mix, MIN_DELAY_TIME, MAX_DELAY_TIME);
+    delayMix = std::clamp(mix, MIN_DELAY_MIX, MAX_DELAY_MIX); // fixed incorrect clamp range
 }
 
 void AudioGenerator::setDelay(float time, float mix) {
-    delay.setParameters(time, mix); // Non protégé par mutex : à usage interne uniquement
+    // Not mutex-protected: for internal use only
+    delay.setParameters(time, mix);
 }

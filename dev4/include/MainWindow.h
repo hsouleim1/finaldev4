@@ -6,16 +6,15 @@
 
 class MainWindow {
 public:
-    void init();
-    void run();
+    void init(); // Initialize SDL window and renderer
+    void run();  // Main event/render loop
 
 private:
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
 
-    // Timer de note
-    std::chrono::steady_clock::time_point noteStart;
-    bool noteActive = false;
+    std::chrono::steady_clock::time_point noteStart; // Note start time
+    bool noteActive = false;                         // Is a note currently active?
 };
 
 #endif

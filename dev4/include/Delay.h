@@ -7,8 +7,8 @@
 class Delay {
 public:
     Delay(int sampleRate, float maxDelaySeconds = 2.0f);
-    float process(float inputSample);
-    void setParameters(float delayTime, float mix);
+    float process(float inputSample); // Apply delay to a sample
+    void setParameters(float delayTime, float mix); // Set delay time and mix
 
 private:
     std::vector<float> buffer;
@@ -16,10 +16,10 @@ private:
     int sampleRate;
     int maxSamples;
 
-    float delayTime = 0.5f;
-    float mix = 0.5f;
+    float delayTime = 0.5f; // Delay duration in seconds
+    float mix = 0.5f;       // Wet/dry mix
 
-    std::mutex delayMutex;
+    std::mutex delayMutex; // For thread-safe access
 };
 
 #endif // DELAY_H
