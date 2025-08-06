@@ -43,7 +43,6 @@ void MainWindow::init() {
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
 
-    // 🎀 Cute pink-white theme 🎀
     ImGuiStyle& style = ImGui::GetStyle();
     ImVec4* colors = style.Colors;
 
@@ -135,7 +134,7 @@ void MainWindow::draw() {
     // Copier les données partagées dans une structure locale
     AudioParameters currentParams = params.getCopy();
 
-    ImGui::Begin("Hodo's Synth");
+    ImGui::Begin("Hodo's Synth :)");
 
     // OSCILLATORS
     ImGui::Checkbox("OSCILLATOR 1", &currentParams.oscillator1Enabled);
@@ -143,7 +142,6 @@ void MainWindow::draw() {
     {
         ImGui::Combo("Waveform OSC1", &currentParams.oscillator1WaveForm, "SINUSOIDAL\0SQUARE\0SAW\0TRIANGLE\0");
         ImGui::SliderFloat("OSC 1 FREQUENCY OFFSET (Hz)", &currentParams.oscillator1FrequencyOffset, -5.0f, +5.0f);
-        ImGui::SliderFloat("Volume OSC1", &currentParams.oscillator1Volume, 0.0f, 1.0f);
     }
 
     ImGui::Checkbox("OSCILLATOR 2", &currentParams.oscillator2Enabled);
@@ -151,14 +149,12 @@ void MainWindow::draw() {
     {
         ImGui::Combo("Waveform OSC2", &currentParams.oscillator2WaveForm, "SINUSOIDAL\0SQUARE\0SAW\0TRIANGLE\0");
         ImGui::SliderFloat("OSC 2 FREQUENCY OFFSET (Hz)", &currentParams.oscillator2FrequencyOffset, -5.0f, +5.0f);
-        ImGui::SliderFloat("Volume OSC2", &currentParams.oscillator2Volume, 0.0f, 1.0f);
     }
     // OSCILLATOR 3
     ImGui::Checkbox("OSCILLATOR 3", &currentParams.oscillator3Enabled);
     if (currentParams.oscillator3Enabled) {
         ImGui::Combo("Waveform OSC3", &currentParams.oscillator3WaveForm, "SINUSOIDAL\0SQUARE\0SAW\0TRIANGLE\0");
         ImGui::SliderFloat("OSC 3 FREQUENCY OFFSET (Hz)", &currentParams.oscillator3FrequencyOffset, -5.0f, +5.0f);
-        ImGui::SliderFloat("Volume OSC3", &currentParams.oscillator3Volume, 0.0f, 1.0f);
     }
     ImGui::NewLine();
 
@@ -166,8 +162,6 @@ void MainWindow::draw() {
 
     // ENVELOPE ADSR
     ImGui::SliderFloat("Attack time (seconds)", &currentParams.attack, 0.0f, 1.0f);
-    ImGui::SliderFloat("Decay time (seconds)", &currentParams.decay, 0.0f, 1.0f);
-    ImGui::SliderFloat("Sustain volume", &currentParams.sustainLevel, 0.0f, 1.0f);
     ImGui::SliderFloat("Release times (seconds)", &currentParams.release, 0.0f, 2.0f);
     ImGui::NewLine();
 
@@ -213,6 +207,8 @@ void MainWindow::draw() {
         currentParams.notePressed = false;
     }
     ImGui::NewLine();
+    ImGui::SliderFloat("Global Volume", &currentParams.volume, 0.0f, 1.0f);
+
 
     ImGui::End();
 

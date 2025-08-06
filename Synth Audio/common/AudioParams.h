@@ -26,11 +26,8 @@ struct AudioParameters {
     float oscillator3Phase = 0.0f;
     float oscillator3FrequencyOffset = 0.0f;
     float oscillator3Volume = 0.5f;
-
-    // ADSR
+    // AR
     float attack = 0.5f;
-    float decay = 0.5f;
-    float sustainLevel = 1.0f;
     float release = 0.5f;
 
     // FILTRE

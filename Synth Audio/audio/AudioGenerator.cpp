@@ -122,8 +122,6 @@ int AudioGenerator::audioCallback(const void* inputBuffer,
     //Set ENVELOPE's parameters
     envelope.setParameters(
         paramsSnapshot.attack,
-        paramsSnapshot.decay,
-        paramsSnapshot.sustainLevel,
         paramsSnapshot.release
     );
 
@@ -165,17 +163,9 @@ int AudioGenerator::audioCallback(const void* inputBuffer,
 
     //mixbuffer [i]= (volumeosc1 * buffer1[i] + volumeosc2 * buffer2[i] + volumeosc3 * buffer3[i]) /(volumeosc1+volumeosc2+volumeosc3)
 
-    if (paramsSnapshot.oscillator1Volume+paramsSnapshot.oscillator2Volume+paramsSnapshot.oscillator3Volume)
-    {
-        for (int i = 0; i < AudioConstants::FRAMES_PER_BUFFER; ++i)
-        {
-            mixBuffer[i] = (paramsSnapshot.oscillator1Volume * buffer1[i]
-                +paramsSnapshot.oscillator2Volume* buffer2[i]
-                +paramsSnapshot.oscillator3Volume * buffer3[i] )
-            /( paramsSnapshot.oscillator1Volume+paramsSnapshot.oscillator2Volume+paramsSnapshot.oscillator3Volume);
-        }
+    for (int i = 0; i < AudioConstants::FRAMES_PER_BUFFER; ++i) {
+        mixBuffer[i] = (buffer1[i] + buffer2[i] + buffer3[i]) / 3.0f;
     }
-
 
     // APPLYING ENVELOPE
     envelope.process(mixBuffer);
