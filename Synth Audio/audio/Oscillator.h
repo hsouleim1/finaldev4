@@ -1,6 +1,3 @@
-//
-// Created by letur on 20-04-25.
-//
 
 #ifndef OSCILLATOR_H
 #define OSCILLATOR_H
@@ -13,8 +10,6 @@
 
 // Enum for available wawveforms
 enum class Waveform {
-    SINE = 0,
-    SQUARE,
     SAW,
     TRIANGLE,
     NOISE

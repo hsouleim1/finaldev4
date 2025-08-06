@@ -1,6 +1,3 @@
-//
-// Created by letur on 26-04-25.
-//
 
 #ifndef FILTER_H
 #define FILTER_H

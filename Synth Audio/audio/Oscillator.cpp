@@ -1,6 +1,4 @@
-//
-// Created by letur on 20-04-25.
-//
+
 #include "Oscillator.h"
 #include "common/AudioConstants.h"
 #include <cmath>
@@ -8,7 +6,7 @@
 #include <ctime>
 
 Oscillator::Oscillator()
-    : frequency(0.0f), phase(0.0f), waveform(Waveform::SINE) {}
+    : frequency(0.0f), phase(0.0f), waveform(Waveform::SAW) {}
 
 void Oscillator::setFrequency(float freq) {
     frequency = freq;
@@ -17,12 +15,6 @@ void Oscillator::setFrequency(float freq) {
 void Oscillator::setWaveform(Waveform wf) {
     waveform = wf;
     switch (waveform) {
-        case Waveform::SINE:
-            waveformFunction = &Oscillator::sineWave;
-        break;
-        case Waveform::SQUARE:
-            waveformFunction = &Oscillator::squareWave;
-        break;
         case Waveform::SAW:
             waveformFunction = &Oscillator::sawWave;
         break;
@@ -32,9 +24,7 @@ void Oscillator::setWaveform(Waveform wf) {
         case Waveform::NOISE:
             waveformFunction = &Oscillator::noiseWave;
         break;
-        default:
-            waveformFunction = &Oscillator::sineWave;
-        break;
+
     }
 }
 

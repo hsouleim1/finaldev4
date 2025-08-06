@@ -15,14 +15,14 @@ struct AudioParameters {
 
     // OSC2
     bool oscillator2Enabled = true;
-    int oscillator2WaveForm = 2;
+    int oscillator2WaveForm = 1;
     float oscillator2Phase = 0.0f;
     float oscillator2FrequencyOffset = 0.0f;
     float oscillator2Volume = 0.5f;
 
     // OSC3
     bool oscillator3Enabled = true;
-    int oscillator3WaveForm = 3; // Triangle par défaut
+    int oscillator3WaveForm = 2; // Triangle par défaut
     float oscillator3Phase = 0.0f;
     float oscillator3FrequencyOffset = 0.0f;
     float oscillator3Volume = 0.5f;

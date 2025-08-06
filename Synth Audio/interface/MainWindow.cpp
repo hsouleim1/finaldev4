@@ -140,20 +140,20 @@ void MainWindow::draw() {
     ImGui::Checkbox("OSCILLATOR 1", &currentParams.oscillator1Enabled);
     if (currentParams.oscillator1Enabled)
     {
-        ImGui::Combo("Waveform OSC1", &currentParams.oscillator1WaveForm, "SINUSOIDAL\0SQUARE\0SAW\0TRIANGLE\0");
+        ImGui::Combo("Waveform OSC1", &currentParams.oscillator1WaveForm, "SAW\0TRIANGLE\0NOISE\0");
         ImGui::SliderFloat("OSC 1 FREQUENCY OFFSET (Hz)", &currentParams.oscillator1FrequencyOffset, -5.0f, +5.0f);
     }
 
     ImGui::Checkbox("OSCILLATOR 2", &currentParams.oscillator2Enabled);
     if (currentParams.oscillator2Enabled)
     {
-        ImGui::Combo("Waveform OSC2", &currentParams.oscillator2WaveForm, "SINUSOIDAL\0SQUARE\0SAW\0TRIANGLE\0");
+        ImGui::Combo("Waveform OSC2", &currentParams.oscillator2WaveForm, "SAW\0TRIANGLE\0NOISE\0");
         ImGui::SliderFloat("OSC 2 FREQUENCY OFFSET (Hz)", &currentParams.oscillator2FrequencyOffset, -5.0f, +5.0f);
     }
     // OSCILLATOR 3
     ImGui::Checkbox("OSCILLATOR 3", &currentParams.oscillator3Enabled);
     if (currentParams.oscillator3Enabled) {
-        ImGui::Combo("Waveform OSC3", &currentParams.oscillator3WaveForm, "SINUSOIDAL\0SQUARE\0SAW\0TRIANGLE\0");
+        ImGui::Combo("Waveform OSC3", &currentParams.oscillator3WaveForm, "SAW\0TRIANGLE\0NOISE\0");
         ImGui::SliderFloat("OSC 3 FREQUENCY OFFSET (Hz)", &currentParams.oscillator3FrequencyOffset, -5.0f, +5.0f);
     }
     ImGui::NewLine();

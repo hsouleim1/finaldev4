@@ -1,6 +1,4 @@
-//
-// Created by letur on 26-04-25.
-//
+
 
 #include "Filter.h"
 #include "common/AudioConstants.h"
