@@ -44,6 +44,9 @@ struct AudioParameters {
     bool notePressed = false;
     int noteIndex = 0;
 
+    //OCTAVE
+    int octave = 0;
+
     // VOLUME MASTER
     float volume = 1.0f;
 };

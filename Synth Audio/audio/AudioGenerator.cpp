@@ -92,7 +92,9 @@ int AudioGenerator::audioCallback(const void* inputBuffer,
     //NOTE PLAYED
     //Sets the note frequency
     float baseFrequency = 261.626f; // C4
-    float noteFreq = baseFrequency * std::pow(2.0f, paramsSnapshot.noteIndex / 12.0f);
+    int fullIndex = paramsSnapshot.noteIndex + (paramsSnapshot.octave * 12);
+    float noteFreq = 220.0f * std::pow(2.0f, fullIndex / 12.0f);
+
     osc1.setFrequency(noteFreq);
 
     //OSCILLATORS
@@ -158,8 +160,6 @@ int AudioGenerator::audioCallback(const void* inputBuffer,
     } else {
         std::fill(buffer3, buffer3 + AudioConstants::FRAMES_PER_BUFFER, 0.0f);
     }
-
-    // Calcul du volume global en évitant une division par zéro
 
     //mixbuffer [i]= (volumeosc1 * buffer1[i] + volumeosc2 * buffer2[i] + volumeosc3 * buffer3[i]) /(volumeosc1+volumeosc2+volumeosc3)
 

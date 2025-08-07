@@ -181,6 +181,20 @@ void MainWindow::draw() {
         1.0f);
     ImGui::NewLine();
 
+    ImGui::SeparatorText("OCTAVE");
+    ImGui::Text("Octave Control:");
+
+    if (ImGui::Button("-")) {
+        if (currentParams.octave > -2) currentParams.octave--;
+    }
+    ImGui::SameLine();
+    ImGui::Text("%d", currentParams.octave);
+    ImGui::SameLine();
+    if (ImGui::Button("+")) {
+        if (currentParams.octave < 1) currentParams.octave++;
+    }
+    ImGui::NewLine();
+
 
     // TRIGGERS (mouse click and keyboard)
     const char* keyLabels[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13" }; // Replaced musical notes by numbers
