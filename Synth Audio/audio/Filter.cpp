@@ -36,17 +36,49 @@ void Filter::updateCoefficients() {
     b1 = -2.0f * cosw * norm;
     b2 = (1.0f - alpha) * norm;
 }
+void Filter::setAutoVariation(float freq, float amount) {
+    autoVarFreq = freq;
+    autoVarAmount = amount;
+}
 
 
 void Filter::process(float* buffer) {
+    float timeStep = 1.0f / AudioConstants::SAMPLE_RATE;
+
     for (int i = 0; i < AudioConstants::FRAMES_PER_BUFFER; ++i) {
+        //  Générer la valeur de cutoff modulée
+        float modulatedCutoff = cutoff + sinf(2.0f * AudioConstants::PI * autoVarFreq * time) * autoVarAmount * 5000.0f;
+
+        //  Clamper pour éviter les valeurs absurdes
+        modulatedCutoff = std::clamp(modulatedCutoff, AudioConstants::FILTER_CUTOFF_MIN, AudioConstants::FILTER_CUTOFF_MAX - 50.0f);
+
+        //  Calcul direct des coefficients
+        float q = 0.5f / (1.0f - resonance);
+        float omega = 2.0f * AudioConstants::PI * modulatedCutoff / AudioConstants::SAMPLE_RATE;
+        float alpha = sinf(omega) / (2.0f * q);
+        float cosw = cosf(omega);
+        float norm = 1.0f / (1.0f + alpha);
+
+        float localA0 = (1.0f - cosw) * 0.5f * norm;
+        float localA1 = (1.0f - cosw) * norm;
+        float localA2 = (1.0f - cosw) * 0.5f * norm;
+        float localB1 = -2.0f * cosw * norm;
+        float localB2 = (1.0f - alpha) * norm;
+
+        //  Application du filtre avec coefficients temporaires
         float x = buffer[i];
-        float y = a0 * x + a1 * x1 + a2 * x2 - b1 * y1 - b2 * y2;
+        float y = localA0 * x + localA1 * x1 + localA2 * x2 - localB1 * y1 - localB2 * y2;
         buffer[i] = y;
+
         x2 = x1;
         x1 = x;
         y2 = y1;
         y1 = y;
+
+        // ➤ 5. Incrément temps
+        time += timeStep;
     }
 }
+
+
 

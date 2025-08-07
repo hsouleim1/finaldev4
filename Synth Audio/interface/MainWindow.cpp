@@ -179,6 +179,9 @@ void MainWindow::draw() {
         &currentParams.filterResonance,
         0.0f,
         1.0f);
+    ImGui::SliderFloat("Filter auto-variation amount", &currentParams.filterAutoVariationAmount, 0.0f, 1.0f);
+    ImGui::SliderFloat("Filter auto-variation frequency (Hz)", &currentParams.filterAutoVariationFrequency, 1.0f, 20.0f);
+
     ImGui::NewLine();
 
     ImGui::SeparatorText("OCTAVE");

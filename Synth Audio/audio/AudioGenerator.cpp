@@ -172,6 +172,11 @@ int AudioGenerator::audioCallback(const void* inputBuffer,
 
     //APPLYING LOW PASS FILTER
     if (paramsSnapshot.filterEnabled) {
+        filter.setResonance(paramsSnapshot.filterResonance);
+        filter.setAutoVariation(paramsSnapshot.filterAutoVariationFrequency,
+                                paramsSnapshot.filterAutoVariationAmount);
+        filter.setCutoff(paramsSnapshot.filterCutOff); // cutoff de base
+
         filter.process(mixBuffer);
     }
 

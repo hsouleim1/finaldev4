@@ -47,6 +47,11 @@ struct AudioParameters {
     //OCTAVE
     int octave = 0;
 
+    //VARIATION AUTO FILTRE
+    float filterAutoVariationFrequency = 5.0f; // Hz, entre 1 et 20
+    float filterAutoVariationAmount = 0.0f;    // entre 0.0 et 1.0
+
+
     // VOLUME MASTER
     float volume = 1.0f;
 };
