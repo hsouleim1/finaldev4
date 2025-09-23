@@ -1,5 +1,4 @@
 
-```markdown
 # Attendo
 
 Attendo est une application web développée dans le cadre du cours 4WEB3 (HE2B - ESI).  
@@ -28,7 +27,7 @@ gestion des surveillants et enregistrement des étudiants présents ou absents.
 
 ## Structure du projet
 
-```
+
 ```
 attendo-g12345/
 │── src/
@@ -45,7 +44,7 @@ attendo-g12345/
 │── vite.config.js
 └── README.md         # Documentation du projet
 ```
-````
+
 
 ## Installation et exécution
 
@@ -101,4 +100,4 @@ Projet développé par Hodo Souleiman Ahmed dans le cadre du cours 4WEB3 – Dé
 * Ce dépôt est pédagogique : il ne doit pas être utilisé en production sans renforcement de la sécurité et des contrôles d’accès.
 * Les données d’authentification Supabase (URL, clé) ne doivent pas être exposées publiquement.
 
-```
+
