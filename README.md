@@ -94,7 +94,7 @@ L’application est accessible sur `http://localhost:5173`.
 
 ## Auteurs
 
-Projet développé par \[Ton Nom] dans le cadre du cours 4WEB3 – Développement Web (HE2B – ESI).
+Projet développé par Hodo Souleiman Ahmed dans le cadre du cours 4WEB3 – Développement Web (HE2B – ESI).
 
 ## Notes
 
