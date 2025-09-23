@@ -3,7 +3,8 @@
 # Attendo
 
 Attendo est une application web développée dans le cadre du cours 4WEB3 (HE2B - ESI).  
-Son objectif est de faciliter la gestion des présences aux examens : création de sessions, attribution des locaux, gestion des surveillants et enregistrement des étudiants présents ou absents.
+Son objectif est de faciliter la gestion des présences aux examens : création de sessions, attribution des locaux,
+gestion des surveillants et enregistrement des étudiants présents ou absents.
 
 ## Fonctionnalités principales
 
