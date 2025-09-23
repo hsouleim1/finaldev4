@@ -28,7 +28,7 @@ Son objectif est de faciliter la gestion des présences aux examens : création 
 ## Structure du projet
 
 ```
-
+```
 attendo-g12345/
 │── src/
 │   ├── components/   # Composants réutilisables (Table, Breadcrumb, etc.)
@@ -43,7 +43,7 @@ attendo-g12345/
 │── tailwind.config.js
 │── vite.config.js
 └── README.md         # Documentation du projet
-
+```
 ````
 
 ## Installation et exécution
