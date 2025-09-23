@@ -1,103 +1,95 @@
 
-# Attendo
+# C++ Audio Synthesizer
 
-Attendo est une application web développée dans le cadre du cours 4WEB3 (HE2B - ESI).  
-Son objectif est de faciliter la gestion des présences aux examens : création de sessions, attribution des locaux,
-gestion des surveillants et enregistrement des étudiants présents ou absents.
+This project is a real-time audio synthesizer developed in C++ as part of the 4DEV4D course (HE2B - ESI).  
+It demonstrates digital sound synthesis concepts such as oscillators, envelopes, filters, and audio effects, combined with a graphical user interface for live sound control.
 
-## Fonctionnalités principales
+## Features
 
-- Authentification Google via Supabase Auth.
-- Gestion des sessions d’examen : création, affichage et suppression.
-- Gestion des locaux : assignation des étudiants et surveillants.
-- Gestion des enseignants (table `teacher`) : sélection d’un surveillant pour chaque local.
-- Prise de présence interactive : clic sur un étudiant pour le marquer présent/absent.
-- Composants réutilisables :
-  - `Table.vue` : affichage générique de données tabulaires.
-  - `Breadcrumb.vue` : navigation hiérarchique basée sur les routes.
+- Multiple oscillators: sine, square, sawtooth
+- ADSR envelope generator (Attack, Decay, Sustain, Release)
+- Low-pass filter with adjustable cutoff and resonance
+- Delay effect with circular buffer
+- Real-time audio generation with PortAudio
+- Graphical user interface built with SDL3 and Dear ImGui
+- Thread-safe architecture ensuring smooth interaction between UI and audio engine
 
-## Technologies utilisées
+## Technologies
 
-- Vue.js 3 (Composition API)  
-- Vue Router (navigation)  
-- Pinia (gestion d’état)  
-- TailwindCSS (mise en page et styles)  
-- Supabase (base de données Postgres + authentification Google)  
-- ESLint (linting et bonnes pratiques)
+- C++17  
+- [SDL3](https://github.com/libsdl-org/SDL) (graphics and window management)  
+- [Dear ImGui](https://github.com/ocornut/imgui) (user interface)  
+- [PortAudio](http://www.portaudio.com/) (audio streaming)  
+- CMake (build system)  
 
-## Structure du projet
-
+## Project Structure
 
 ```
-attendo-g12345/
-│── src/
-│   ├── components/   # Composants réutilisables (Table, Breadcrumb, etc.)
-│   ├── views/        # Pages principales (Sessions, UEs, Locaux, Présences…)
-│   ├── service/      # Services pour accéder à Supabase (listSessionsService, etc.)
-│   ├── router/       # Routes Vue Router
-│   ├── store/        # Stores Pinia
-│   └── App.vue       # Composant racine
-│
-│── public/           # Fichiers statiques
-│── package.json      # Dépendances npm
-│── tailwind.config.js
-│── vite.config.js
-└── README.md         # Documentation du projet
+
+cpp-audio-synthesizer/
+│── include/           # Header files (Oscillator, Envelope, Filter, Delay, etc.)
+│── src/               # Implementation files
+│   ├── main.cpp       # Entry point with UI loop
+│   ├── AudioGenerator.cpp
+│   ├── Oscillator.cpp
+│   ├── Envelope.cpp
+│   ├── Filter.cpp
+│   └── Delay.cpp
+│── CMakeLists.txt     # Build configuration
+└── README.md
+
 ```
 
+## Installation and Execution
 
-## Installation et exécution
+### 1. Prerequisites
+- A C++17 compatible compiler (GCC, Clang, or MSVC)
+- [CMake](https://cmake.org/) (version 3.15+ recommended)
+- Development libraries for:
+  - SDL3
+  - Dear ImGui
+  - PortAudio
 
-### 1. Pré-requis
-- Node.js (version 18+ recommandée)
-- npm ou yarn
-- Un compte Supabase configuré avec :
-  - Base de données initialisée via les scripts SQL fournis
-  - Table `teacher` et tables liées aux étudiants/UE
-  - Authentification Google activée
-
-### 2. Cloner le projet
+### 2. Clone the repository
 ```bash
-git clone https://github.com/<ton-compte>/attendo-g12345.git
-cd attendo-g12345
+git clone https://github.com/<your-username>/cpp-audio-synthesizer.git
+cd cpp-audio-synthesizer
 ````
 
-### 3. Installer les dépendances
+### 3. Build
 
 ```bash
-npm install
+mkdir build
+cd build
+cmake ..
+cmake --build .
 ```
 
-### 4. Configurer l’environnement
-
-Créer un fichier `.env` à la racine avec les variables fournies par Supabase :
-
-```env
-VITE_SUPABASE_URL=https://<your-project>.supabase.co
-VITE_SUPABASE_KEY=your-anon-key
-```
-
-### 5. Lancer l’application
+### 4. Run
 
 ```bash
-npm run dev
+./cpp-audio-synthesizer
 ```
 
-L’application est accessible sur `http://localhost:5173`.
+## Usage
 
-## Développement
+* Use the graphical interface to select oscillator type and frequency.
+* Adjust ADSR envelope parameters to shape the sound.
+* Tune the low-pass filter cutoff and resonance to sculpt timbre.
+* Enable the delay effect and configure feedback/mix for echoes.
+* Play notes through the UI and hear changes applied in real time.
 
-* Le code est structuré en vues (pages) et composants réutilisables.
-* Les services centralisent l’accès aux données Supabase.
-* La gestion d’état global est assurée par Pinia (sessions, utilisateur connecté, etc.).
+## Development Notes
 
-## Auteurs
+* The project follows a modular architecture with separate classes for oscillators, envelopes, filters, and effects.
+* Thread-safety is ensured with mutexes to synchronize access between the audio rendering thread and the UI thread.
+* The synthesizer demonstrates subtractive synthesis principles and can serve as a foundation for more advanced audio projects.
 
-Projet développé par Hodo Souleiman Ahmed dans le cadre du cours 4WEB3 – Développement Web (HE2B – ESI).
+## Author
 
-## Notes
+Developed by Hodo Souleiman Ahmed as part of the 4DEV4D course (HE2B - ESI).
 
-* Ce dépôt est pédagogique : il ne doit pas être utilisé en production sans renforcement de la sécurité et des contrôles d’accès.
-* Les données d’authentification Supabase (URL, clé) ne doivent pas être exposées publiquement.
+```
 
-
+Veux-tu que je génère aussi un petit **`CMakeLists.txt` exemple prêt à l’emploi** pour accompagner ce README, afin que ton dépôt soit compilable directement ?
+```
